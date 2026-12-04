@@ -6,6 +6,7 @@
   import { computeStats } from '$lib/stats';
   import { submitResult, submitOpen, fetchAgg } from '$lib/api';
   import { applyUnlockFromUrl } from '$lib/unlock';
+  import { shareResult } from '$lib/share.js';
 
   const MAX_TRIES = 1; // catfishing = one shot
   const CAT = '🐈';    // угадал
@@ -37,6 +38,7 @@
   let shaking = $state(false);
   let theme = $state('light');
   let copied = $state(false);
+  let shareFallback = $state(''); // shown when no copy route worked (in-app browsers)
   let untilMidnight = $state('');
   let stats = $state(null);
   let confettiCanvas = $state(null);  // bound <canvas>, used for the WOOHOO celebration
@@ -370,44 +372,17 @@
     return (location.host + location.pathname).replace(/\/$/, '');
   }
 
-  // Off-screen textarea + execCommand('copy') fallback for when the async
-  // Clipboard API is missing (http/file://, older desktop browsers) or rejected.
-  // Returns true on success.
-  function legacyCopy(text) {
-    if (!browser) return false;
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
-    } catch (e) {
-      return false;
-    }
-  }
-
   async function share() {
     const badge = points >= WOOHOO ? ' 🎉 WOOHOO' : '';
     const txt = `${shareUrl()}\n#${dayIdx} - ${scoreLabel}/${N}${badge}\n${emojiRows.join('\n')}`;
-    let ok = false;
-    if (navigator.clipboard?.writeText) {
-      try {
-        await navigator.clipboard.writeText(txt);
-        ok = true;
-      } catch (e) {
-        ok = false;
-      }
-    }
-    if (!ok) ok = legacyCopy(txt); // fall back to the hidden-textarea copy
-    if (ok) {
+    shareFallback = '';
+    // Phones: native share sheet; desktop: clipboard (lib/share.js).
+    const how = await shareResult(txt);
+    if (how === 'copied') {
       copied = true;
       setTimeout(() => (copied = false), 1500);
+    } else if (how === 'failed') {
+      shareFallback = txt;
     }
   }
 
@@ -552,6 +527,17 @@
       <div class="row center">
         <button class="btn primary" onclick={share}>{copied ? 'Скопировано ✓' : 'Поделиться результатом'}</button>
       </div>
+      {#if shareFallback}
+        <p class="lead">Скопируйте результат вручную:</p>
+        <textarea
+          class="share-fallback"
+          readonly
+          rows="5"
+          value={shareFallback}
+          onfocus={(e) => e.currentTarget.select()}
+          onclick={(e) => e.currentTarget.select()}
+        ></textarea>
+      {/if}
       {#if stats && stats.finished > 0}
         <div class="stats">
           <div class="stat"><div class="snum">🔥 {stats.currentStreak}</div><div class="slbl">серия</div></div>
@@ -607,6 +593,22 @@
 </div>
 
 <style>
+  .share-fallback {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 6px auto 0;
+    padding: 8px;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    resize: none;
+  }
   /* NEOBRUTALISM design tokens live in +layout.svelte (shared across routes) */
   .wrap { max-width: 680px; margin: 0 auto; padding: 22px 16px 72px; position: relative; }
   .wrap > * { position: relative; z-index: 1; }
