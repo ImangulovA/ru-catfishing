@@ -1,0 +1,186 @@
+{
+  "day": "184",
+  "puzzles": [
+    {
+      "categories": [
+        "Песни 1989 года",
+        "Песни Натали",
+        "Песни СССР",
+        "Песни группы «Кино»",
+        "Песни на русском языке",
+        "Песни новой волны",
+        "Песни постпанка",
+        "Рок-песни"
+      ],
+      "accept": [
+        "89de2a9abece24720ae0eec3b4308a8923dad2df0f5382181566a9c402d07330",
+        "94453f8433be0b4da8a1f4c7d3972dc3775ac95fbbfd4c60c7fe9d27a7997500"
+      ],
+      "reveal": "0JfQstC10LfQtNCwINC/0L4g0LjQvNC10L3QuCDQodC+0LvQvdGG0LUgKNC/0LXRgdC90Y8p",
+      "difficulty": "medium"
+    },
+    {
+      "categories": [
+        "2028 год в космонавтике",
+        "Космонавтика США",
+        "Пилотируемые космические аппараты",
+        "Планируемые пилотируемые космические полёты"
+      ],
+      "accept": [
+        "16b3407ee230955e840f9477f8ca88a66cc5c7d3c468b3974c5cab6afbf07607",
+        "5410f7ea5388019a5e66f3ba15c02f75a88f05e6e3ff9d359caf329bf3709330",
+        "67263a9486d20fdace7e710f47ee175b6c6fa8ee36b2a0d0275119ba049703b3",
+        "8c704e3a6730d5654e02588991b8d4e98e7281ae405615df9f99398019d3d7b9",
+        "c0aaac1ab51a23e9dca743a2aea45642a8c95db8696a2e062cf9c8fbe7fe899f"
+      ],
+      "reveal": "0JDRgNGC0LXQvNC40LTQsC00",
+      "difficulty": "hard"
+    },
+    {
+      "categories": [
+        "Евгений Маргулис",
+        "Музыкальные коллективы Москвы",
+        "Музыкальные коллективы, появившиеся в 1979 году",
+        "Музыкальные коллективы, появившиеся в 1994 году",
+        "Музыкальные коллективы, распавшиеся в 1982 году",
+        "Появились в 1979 году в СССР"
+      ],
+      "accept": [
+        "2d7bfd3908f11d776fd95de25f5f6eb6b2950fbe9bbd32fc354e8eab3e8a7979",
+        "a9de6be2fbdb98e0e6eabbe74b6a5fca0088db32592aab93ddcb6ebf252e8753",
+        "ace622c226c9d6b2f55a7949ae349eee79db10ab115d4484b71f8f0a5d0ca670"
+      ],
+      "reveal": "0JLQvtGB0LrRgNC10YHQtdC90LjQtSAo0LPRgNGD0L/Qv9CwKQ==",
+      "difficulty": "medium"
+    },
+    {
+      "categories": [
+        "Игры для PlayStation 5",
+        "Игры для Windows",
+        "Игры для Xbox One",
+        "Игры для Xbox Series X/S",
+        "Компьютерные игры 2021 года",
+        "Компьютерные игры, действие которых происходит в Средние века",
+        "Компьютерные игры, изданные Xbox Game Studios",
+        "Компьютерные игры, разработанные Relic Entertainment",
+        "Компьютерные игры, разработанные в Канаде",
+        "Компьютерные игры, разработанные в США",
+        "Многопользовательские и однопользовательские игры",
+        "Продолжения компьютерных игр",
+        "Стратегии в реальном времени"
+      ],
+      "accept": [
+        "0bf2592221f26915777b0625b0a867e1bae002c8fb662f43c1c3807a6358ba56",
+        "5dcb5696923b31a46f58acc6637e216405df796d34f72a36fdddb3a783bc7b30",
+        "9c2e5a24ee2feb3b13f7082b289e35e701ba6c4deac964120e623e0f1dd32a4b"
+      ],
+      "reveal": "QWdlIG9mIEVtcGlyZXMgSVY=",
+      "difficulty": "easy"
+    },
+    {
+      "categories": [
+        "Здания и сооружения, построенные в 1997 году в Москве",
+        "Москва-Сити",
+        "Мосты через Москву",
+        "Мосты, построенные в 1997 году",
+        "Пешеходные мосты Москвы"
+      ],
+      "accept": [
+        "59af834f6cb6d63f79ba2f81f68a6b8d65f2158fedb16acf55cb17567273e6b6",
+        "82db2743e462308a9cfcca145c097a445ac9b9bbe3b12f381cbb94cacbc2a932",
+        "b374806b206fdf1ff7725415ac0087c6618fc1471d0b4751c559f0aa0dc6b8a9"
+      ],
+      "reveal": "0JHQsNCz0YDQsNGC0LjQvtC9ICjQvNC+0YHRgik=",
+      "difficulty": "hard"
+    },
+    {
+      "categories": [
+        "Визуальные новеллы",
+        "Игры для Android",
+        "Игры для Windows",
+        "Игры для macOS",
+        "Игры на движке Ren’Py",
+        "Компьютерные игры 2021 года",
+        "Компьютерные игры, разработанные в России",
+        "Однопользовательские игры"
+      ],
+      "accept": [
+        "e37a14cb7793a701cfa67bb5eadc9d8fbfd01026c33939cba4e7da754a653527",
+        "e6999aeec31ad8ccbb2f397ffc2b8aff82892b42adfe3099cd6b897289cd8ce5"
+      ],
+      "reveal": "0JfQsNC50YfQuNC6ICjQuNCz0YDQsCk=",
+      "difficulty": "easy"
+    },
+    {
+      "categories": [
+        "ONA",
+        "Аниме 2021 года",
+        "Аниме и манга в жанре драма",
+        "Аниме и манга в жанре фэнтези",
+        "Мультсериалы Китая",
+        "Телесериалы Китая, запущенные в 2021 году"
+      ],
+      "accept": [
+        "3a3d190470a2a46e75e62422b91e6f57b78db521d3b3c0d47a4618b5bdda544b",
+        "c6ec86335e222381bd4ae0441e60f7482d184e986ca90f20a35565b135245e6f",
+        "e3868691201fc712c1bc46158d583d3c453e72c8d3597ba95082e88159cd1c20"
+      ],
+      "reveal": "0JDQs9C10L3RgtGLINCy0YDQtdC80LXQvdC4",
+      "difficulty": "medium"
+    },
+    {
+      "categories": [
+        "Команды Counter-Strike",
+        "Команды Dota 2",
+        "Команды League of Legends",
+        "Команды StarCraft II",
+        "Компании, основанные в 2009 году",
+        "Профессиональные киберспортивные организации"
+      ],
+      "accept": [
+        "21305f1bcd6152755435b325874ae7333e07065caeafec6dbfbf04a6869abfa9",
+        "56a45db5be800c7288d937ee24a359aa34f8e5edc097321d84b7ff6182aa3047",
+        "9c1f354d0330e1f3dec6518bde3ec21b0a39b48a38d3c21dc087aa6e35614efd",
+        "d2a2bd772b13cb5958ab9353729982c5f29953a3e0c26c53f38df714e1a27a18"
+      ],
+      "reveal": "TmF0dXMgVmluY2VyZQ==",
+      "difficulty": "medium"
+    },
+    {
+      "categories": [
+        "Всемирное наследие в России",
+        "Достопримечательности Казани",
+        "Русские оборонительные сооружения XVI века",
+        "Федеральные объекты культурного наследия в Татарстане"
+      ],
+      "accept": [
+        "0fca07b6b2e5dc6be84598d6fcdc19fb4da5eeffb18ca58f6a2ab098ba515915",
+        "18eedef6c280db767aa44de237cf16cd6260f431594474e8a6edaabc0b101590",
+        "5a8e3d439aea0c3d483c20c508054e53aa7f882763cc744798686ec5f4445842",
+        "c68110b072ea5dd6c1d24af117d1c0ca6a2f5d10d3183c6e690341b5e9fe52ae",
+        "e758b1c57ca6f65bdc121dd62bc9361a5412885213fed795632b3d1548f2dac4"
+      ],
+      "reveal": "0JrQsNC30LDQvdGB0LrQuNC5INC60YDQtdC80LvRjA==",
+      "difficulty": "hard"
+    },
+    {
+      "categories": [
+        "Драматические телесериалы Мексики",
+        "Мелодраматические телесериалы Мексики",
+        "Теленовеллы Televisa",
+        "Телесериалы Мексики, завершённые в 1980 году",
+        "Телесериалы Мексики, запущенные в 1979 году",
+        "Телесериалы на испанском языке",
+        "Телесериалы по сценариям Карлоса Ромеро",
+        "Телесериалы по сценариям Марии Сараттини Дан",
+        "Экранизации произведений Инес Родены"
+      ],
+      "accept": [
+        "7dc86fc4f5da703a7d18f73f7182bec8d74e57621b09d5cdf8990d29a34f0c60",
+        "dbff16fe094434980ee70293961f56ae2967a546ea71109219998cae944bd915"
+      ],
+      "reveal": "0JHQvtCz0LDRgtGL0LUg0YLQvtC20LUg0L/Qu9Cw0YfRg9GC",
+      "difficulty": "easy"
+    }
+  ]
+}

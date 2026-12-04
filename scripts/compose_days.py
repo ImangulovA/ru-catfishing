@@ -37,7 +37,7 @@ DATA = os.path.join(ROOT, "prototype", "data")
 CLASSIFIED = os.path.join(DATA, "_classified.json")
 FAMOUS = os.path.join(DATA, "_famous.txt")
 
-LOCKED_MAX = 29     # days -1..29 are released/locked (day0 = 2026-06-04)
+LOCKED_MAX = 29     # days -1..29 are released/locked (day0 = 2026-06-30 since 2026-12-04; was 2026-06-04)
 CURVE = [("easy", 3), ("medium", 4), ("hard", 3)]
 PER_DAY = 10
 DEFAULT_CAP = 2     # max puzzles of one theme per day

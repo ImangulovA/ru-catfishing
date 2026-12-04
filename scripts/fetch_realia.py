@@ -29,6 +29,10 @@ import urllib.request
 import classify
 from classify import PV_FLOOR, PV_START, PV_END
 
+# Realia keep a lower fame floor than people (see compose_days.REALIA_FLOOR,
+# raised to match the 2026-07-03 widening that built _realia_titles at pv>=2000).
+REALIA_FLOOR = 2000
+
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "prototype", "data")
 RAW = os.path.join(DATA, "_realia_raw.json")
@@ -215,11 +219,11 @@ def pv_rest(title):
 
 
 def do_filter(titles):
-    """Keep famous realia (pv >= PV_FLOOR). Warms _pageviews_cache.json."""
+    """Keep famous realia (pv >= REALIA_FLOOR). Warms _pageviews_cache.json."""
     kept = []
     total = len(titles)
     for n, t in enumerate(titles, 1):
-        if pv_rest(t) >= PV_FLOOR:
+        if pv_rest(t) >= REALIA_FLOOR:
             kept.append(t)
         if n % 200 == 0:
             print(f"  pv-filtered {n}/{total} (kept {len(kept)})", file=sys.stderr)
@@ -228,7 +232,7 @@ def do_filter(titles):
     classify._save_pv_cache(classify._PV)
     kept = sorted(set(kept))
     json.dump(kept, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"\nwrote {len(kept)} famous realia (pv>={PV_FLOOR}) -> {OUT}")
+    print(f"\nwrote {len(kept)} famous realia (pv>={REALIA_FLOOR}) -> {OUT}")
 
 
 def main():

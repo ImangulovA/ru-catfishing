@@ -24,8 +24,9 @@ import os
 import urllib.request
 
 API = "https://ru-catfishing-stats.ru-catfishing.workers.dev"
-# Якорь нумерации дней: day0 = 2026-06-04 (см. app/src/lib/days/index.js).
-ANCHOR = dt.date(2026, 6, 4)
+# Якорь нумерации дней: day0 = 2026-06-30 (до 2026-12-04 был 2026-06-04;
+# см. app/src/lib/days/index.js). Старые отчёты в stats_results/ — по старому якорю.
+ANCHOR = dt.date(2026, 6, 30)
 RESULTS_DIR = os.path.join(os.path.dirname(__file__), "..", "stats_results")
 
 RU_WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]

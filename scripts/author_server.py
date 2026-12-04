@@ -68,8 +68,8 @@ from build_from_drafts import (  # noqa: E402
 ROOT = os.path.dirname(HERE)
 DAYS_DIR = os.path.join(ROOT, "app", "src", "lib", "days")
 UI = os.path.join(HERE, "author_ui.html")
-# Day 0 = 2026-06-04, see app/src/lib/days/index.js.
-ANCHOR = datetime.date(2026, 6, 4)
+# Day 0 = 2026-06-30 (was 2026-06-04 until 2026-12-04), see app/src/lib/days/index.js.
+ANCHOR = datetime.date(2026, 6, 30)
 PORT = int(os.environ.get("AUTHOR_PORT", "8765"))
 
 
