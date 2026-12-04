@@ -13,7 +13,7 @@
 </script>
 
 <nav class="hubbar">
-  <a href="https://imangulova.github.io/games/">◂ Все игры</a>
+  <a href="https://imangulov.uk/">◂ Все игры</a>
 </nav>
 
 {@render children()}

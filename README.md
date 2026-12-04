@@ -8,7 +8,7 @@ original implementation by Kevan Davis (2006); the modern daily game at
 catfishing.net is made by an anonymous developer, Matthew. This is an independent
 Russian-language build.
 
-🐟 Live: https://imangulova.github.io/ru-catfishing/
+🐟 Live: https://imangulov.uk/ru-catfishing/
 
 ## Structure
 - `app/` — the production game: **SvelteKit + adapter-static**, deployed to

@@ -366,7 +366,7 @@
   }
 
   function shareUrl() {
-    if (!browser) return 'imangulova.github.io/ru-catfishing';
+    if (!browser) return 'imangulov.uk/ru-catfishing';
     return (location.host + location.pathname).replace(/\/$/, '');
   }
 
