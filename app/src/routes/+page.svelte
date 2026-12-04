@@ -437,7 +437,7 @@
   }
 
   const endLine = $derived(
-    points >= 9 ? 'Шпион среди нас 🕵️' : points >= 7 ? 'Отличный улов 🎣' : points >= 4 ? 'Неплохо!' : 'Рыбка сорвалась 🐟'
+    points >= 9 ? 'Шпион среди нас 🕵️' : points >= 7 ? 'Отличный улов 🎣' : points >= 4 ? 'Неплохо!' : `${scoreLabel} из ${N}. Завтра новые статьи.`
   );
 </script>
 
@@ -459,11 +459,13 @@
   {:else if view === 'intro'}
     <div class="card">
       <div class="round">Как играть</div>
-      <p class="lead">
-        Тебе показывают список категорий Википедии, к которым относится статья. Угадай, что это за статья.
-        Сегодня <b>{N}</b> загадок. <b>Одна попытка</b> на каждую.
-      </p>
-      {#if isFuture}<p class="archnote">🔓 Режим автора: будущий день <b>{fmtDate(dayIdx)}</b> (ещё не вышел).</p>{:else if !isToday}<p class="archnote">Ты играешь архивный день: <b>{fmtDate(dayIdx)}</b>.</p>{/if}
+      <ol class="rules">
+        <li>Вы видите категории Википедии, к которым относится статья. Угадайте её название.</li>
+        <li>Сегодня <b>{N}</b> статей. На каждую — <b>одна попытка</b>, можно пропустить.</li>
+        <li>Верно — 1 балл. Ответ не засчитали, но вы написали то же другими словами — нажмите «Мой ответ верный» и получите ½ балла.</li>
+        <li>Засчитали, но вы имели в виду другое — нажмите «Не это имелось в виду», и балл снимется.</li>
+      </ol>
+      {#if isFuture}<p class="archnote">🔓 Режим автора: будущий день <b>{fmtDate(dayIdx)}</b> (ещё не вышел).</p>{:else if !isToday}<p class="archnote">Вы играете архивный день: <b>{fmtDate(dayIdx)}</b>.</p>{/if}
       <div class="row"><button class="btn primary grow" onclick={start}>Играть</button></div>
     </div>
   {:else if view === 'game'}
@@ -490,9 +492,9 @@
               {#if results[i] === 'half'}
                 <div class="halfnote">🐠 Засчитано как ½ балла</div>
               {:else if canClaim && results[i] === 'lose'}
-                <button class="link claim" onclick={claimRight}>Я всё-таки был прав 🐠 (½ балла)</button>
+                <button class="link claim" onclick={claimRight}>Мой ответ верный, просто другими словами — ½ балла 🐠</button>
               {:else if results[i] === 'win'}
-                <button class="link unclaim" onclick={unclaim}>Я не это имел в виду 🐟 (отозвать)</button>
+                <button class="link unclaim" onclick={unclaim}>Не это имелось в виду 🐟 (снять балл)</button>
               {/if}
             </div>
           </div>
@@ -500,7 +502,7 @@
       {/if}
 
       {#if !revealed}
-        <div class="round">Раунд {i + 1} из {N}</div>
+        <div class="round">Статья {i + 1} из {N}</div>
         <p class="lead">Статья дня относится к категориям:</p>
       {:else}
         <div class="catlabel">Категории этой статьи</div>
@@ -635,6 +637,7 @@
 
   .round { font-family: var(--mono); color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
   .lead { text-align: center; color: var(--text); font-size: 15px; margin: 0 0 14px; font-weight: 500; }
+  .rules { text-align: left; color: var(--text); font-size: 15px; line-height: 1.45; margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
   .archnote { text-align: center; color: var(--muted); font-size: 13px; margin: -4px 0 14px; }
 
   .card.game { box-sizing: border-box; --gw: min(96vw, 1100px); width: var(--gw); margin-left: calc(50% - var(--gw) / 2); }

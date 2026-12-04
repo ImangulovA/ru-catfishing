@@ -149,7 +149,7 @@
 
       <!-- answer breakdown -->
       <div class="bars">
-        <div class="barlabel">{stats.totalQ} вопросов</div>
+        <div class="barlabel">{stats.totalQ} статей</div>
         <div class="bar">
           {#if stats.wins}<div class="seg win" style="flex:{stats.wins}" title="угадал">{stats.wins}</div>{/if}
           {#if stats.halves}<div class="seg half" style="flex:{stats.halves}" title="½">{stats.halves}</div>{/if}
