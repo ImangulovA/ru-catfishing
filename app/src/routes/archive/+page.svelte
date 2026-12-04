@@ -110,7 +110,7 @@
 
   <div class="card">
     <div class="round">Архив дней</div>
-    <p class="lead">Каждый день — новые 10 загадок. Кликни на день, чтобы сыграть.</p>
+    <p class="lead">Каждый день — новые 10 статей. Кликни на день, чтобы сыграть.</p>
 
     {#if stats && stats.finished > 0}
       <div class="stats">
