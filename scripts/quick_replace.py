@@ -42,6 +42,10 @@ BANNED = os.path.join(DATA, "_banned.json")
 SPORT_CAP = 1
 THEME_CAP = 2
 MIN_THEMES = 5
+# Optional: REPLACE_WHITELIST=path/to/titles.json limits spares to those titles
+# (e.g. the pre-2026-12-04 _solvable.json, screened without the alphabetical leak).
+_wl = os.environ.get("REPLACE_WHITELIST")
+WHITELIST = {norm(t) for t in json.load(open(_wl, encoding="utf-8"))} if _wl else None
 
 
 def rt(b):
@@ -106,7 +110,8 @@ def pick_spare(spares, used, tier, want_theme, day_theme_counts, forced_theme=No
     else the day's least-used theme that respects caps."""
     def bucket(theme):
         return [r["title"] for r in spares.get(f"{theme}|{tier}", [])
-                if norm(r["title"]) not in used]
+                if norm(r["title"]) not in used
+                and (WHITELIST is None or norm(r["title"]) in WHITELIST)]
 
     order = []
     if forced_theme:
