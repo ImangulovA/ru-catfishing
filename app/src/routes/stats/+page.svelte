@@ -101,6 +101,13 @@
       .slice(0, 5);
   });
 
+  // Accounts: days synced from another device after first paint -> recount.
+  onMount(() => {
+    const onSynced = (e) => { if (e.detail && e.detail.game === 'rucatfish') stats = computeStats(); };
+    window.addEventListener('acct:synced', onSynced);
+    return () => window.removeEventListener('acct:synced', onSynced);
+  });
+
   onMount(async () => {
     theme = localStorage.getItem('rucatfish_theme') || 'light';
     stats = computeStats();

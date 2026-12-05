@@ -7,6 +7,8 @@
   import { submitResult, submitOpen, fetchAgg } from '$lib/api';
   import { applyUnlockFromUrl } from '$lib/unlock';
   import { shareResult } from '$lib/share.js';
+  import { writeDay, GAME_ID } from '$lib/acct.js';
+  import { waitFirstSync } from '$lib/platform/account.js';
 
   const MAX_TRIES = 1; // catfishing = one shot
   const CAT = '🐈';    // угадал
@@ -42,6 +44,7 @@
   let untilMidnight = $state('');
   let stats = $state(null);
   let confettiCanvas = $state(null);  // bound <canvas>, used for the WOOHOO celebration
+  let ready = $state(false);       // saved progress read (after the first accounts sync)
 
   // time until the next local midnight (user's own timezone), minute precision
   function fmtUntilMidnight() {
@@ -55,7 +58,6 @@
   }
 
   const N = $derived(day ? day.puzzles.length : 0);
-  const KEY = $derived(day ? 'rucatfish_day' + day.day : '');
   const puzzle = $derived(day ? day.puzzles[i] : null);
   const wins = $derived(results.filter((r) => r === 'win').length);
   const halves = $derived(results.filter((r) => r === 'half').length);
@@ -117,7 +119,8 @@
 
   function save() {
     // `live` = played on the puzzle's own date (drives "on the day vs later" stat)
-    if (browser && KEY) localStorage.setItem(KEY, JSON.stringify({ i, results, guesses, done, live: isToday }));
+    // writeDay adds finished/finishedAt/updatedAt and queues the accounts push
+    if (browser && day) writeDay(day.day, { i, results, guesses, done, live: isToday });
   }
 
   // raw per-puzzle outcome for the stats backend ('win' | 'half' | 'miss')
@@ -134,6 +137,26 @@
       document.documentElement.dataset.theme = t;
       localStorage.setItem('rucatfish_theme', t);
     }
+  }
+
+  // Read this day's saved progress (localStorage) into the game state.
+  function loadSaved() {
+    const n = day.puzzles.length;
+    try {
+      const s = JSON.parse(localStorage.getItem('rucatfish_day' + day.day));
+      if (s && Array.isArray(s.results) && s.results.length === n) {
+        results = s.results;
+        if (Array.isArray(s.guesses) && s.guesses.length === n) guesses = s.guesses;
+        const firstOpen = results.findIndex((r) => r === null);
+        if (firstOpen === -1) {
+          done = true;
+          i = n - 1;
+        } else {
+          i = firstOpen;
+          done = !!s.done;
+        }
+      }
+    } catch (e) {}
   }
 
   onMount(() => {
@@ -153,22 +176,21 @@
     const n = day.puzzles.length;
     results = Array(n).fill(null);
     guesses = Array(n).fill(null); // null = нет данных (старые дни покажутся как раньше)
-    const key = 'rucatfish_day' + day.day;
-    try {
-      const s = JSON.parse(localStorage.getItem(key));
-      if (s && Array.isArray(s.results) && s.results.length === n) {
-        results = s.results;
-        if (Array.isArray(s.guesses) && s.guesses.length === n) guesses = s.guesses;
-        const firstOpen = results.findIndex((r) => r === null);
-        if (firstOpen === -1) {
-          done = true;
-          i = n - 1;
-        } else {
-          i = firstOpen;
-          done = !!s.done;
-        }
-      }
-    } catch (e) {}
+
+    // Accounts: when signed in, wait (max 1.5 s) for the first sync so progress
+    // from another device is in localStorage before we read it. Signed out:
+    // resolves at once. A sync that lands later re-reads (unless mid-game).
+    waitFirstSync(GAME_ID, 1500).then(() => {
+      loadSaved();
+      ready = true;
+    });
+    const onSynced = (e) => {
+      const d = e.detail;
+      if (!d || d.game !== GAME_ID || !d.changed.includes(Number(day.day)) || view === 'game') return;
+      loadSaved();
+      if (view === 'end') stats = computeStats();
+    };
+    window.addEventListener('acct:synced', onSynced);
 
     untilMidnight = fmtUntilMidnight();
     const timer = setInterval(() => { untilMidnight = fmtUntilMidnight(); }, 60000);
@@ -187,6 +209,7 @@
     return () => {
       clearInterval(timer);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('acct:synced', onSynced);
     };
   });
 
@@ -441,7 +464,7 @@
         <li>Засчитали, но вы имели в виду другое — нажмите «Не это имелось в виду», и балл снимется.</li>
       </ol>
       {#if isFuture}<p class="archnote">🔓 Режим автора: будущий день <b>{fmtDate(dayIdx)}</b> (ещё не вышел).</p>{:else if !isToday}<p class="archnote">Вы играете архивный день: <b>{fmtDate(dayIdx)}</b>.</p>{/if}
-      <div class="row"><button class="btn primary grow" onclick={start}>Играть</button></div>
+      <div class="row"><button class="btn primary grow" onclick={start} disabled={!ready}>Играть</button></div>
     </div>
   {:else if view === 'game'}
     <div class="card game" class:answered={revealed} class:shake={shaking} onanimationend={() => (shaking = false)}>

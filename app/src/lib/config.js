@@ -10,3 +10,7 @@ export const STATS_API = 'https://ru-catfishing-stats.ru-catfishing.workers.dev'
 // can still see them. Change this to whatever you like (it lives in the public
 // bundle by design).
 export const UNLOCK_PASSWORD = 'rybalka';
+
+// Player accounts (daily_github_game/docs/plans/accounts.md): same-origin API
+// on imangulov.uk, proxied to the games-accounts Worker. '' = feature off.
+export const ACCOUNTS_API = '/api';

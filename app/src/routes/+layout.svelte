@@ -1,7 +1,14 @@
 <script>
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
+  import { browser } from '$app/environment';
+  import AccountButton from '$lib/platform/AccountButton.svelte';
+  import { normalizeLocal } from '$lib/acct.js';
   let { children } = $props();
+
+  // Accounts: give pre-sync day records their `finished` flag before the
+  // AccountButton (rendered below) starts the first sync.
+  if (browser) normalizeLocal();
 
   // Apply the saved theme as early as possible so every route (game + archive)
   // is themed even on a direct visit. The header toggle (in +page) updates it.
@@ -14,6 +21,7 @@
 
 <nav class="hubbar">
   <a href="https://imangulov.uk/">◂ Все игры</a>
+  <AccountButton />
 </nav>
 
 {@render children()}
@@ -52,14 +60,18 @@
     max-width: 640px;
     margin: 0 auto;
     padding: 14px 16px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    /* AccountButton (platform) speaks the template's token names */
+    --border: var(--line); --surface: var(--card); --surface-2: var(--card2);
+    --sans: var(--font); --accent-2: var(--secondary); --bad: var(--red);
   }
-  nav.hubbar a {
+  nav.hubbar > a {
     text-decoration: none;
     color: var(--muted);
     font-weight: 700;
     font-size: 14px;
   }
-  nav.hubbar a:hover { color: var(--text); }
+  nav.hubbar > a:hover { color: var(--text); }
 
   /* ============================================================
      NEOBRUTALISM design tokens — shared across all routes.

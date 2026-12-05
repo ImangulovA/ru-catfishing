@@ -60,6 +60,14 @@
 
   onMount(() => {
     theme = localStorage.getItem('rucatfish_theme') || 'light';
+    build();
+    // Accounts: days synced from another device after first paint -> redraw.
+    const onSynced = (e) => { if (e.detail && e.detail.game === 'rucatfish') build(); };
+    window.addEventListener('acct:synced', onSynced);
+    return () => window.removeEventListener('acct:synced', onSynced);
+  });
+
+  function build() {
     stats = computeStats();
 
     const unlocked = isUnlocked(); // author mode: show future days too
@@ -92,7 +100,7 @@
       if (m > 11) { m = 0; y += 1; }
     }
     months = list;
-  });
+  }
 </script>
 
 <div class="wrap">
