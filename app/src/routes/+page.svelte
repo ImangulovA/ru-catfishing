@@ -7,6 +7,7 @@
   import { submitResult, submitOpen, fetchAgg } from '$lib/api';
   import { applyUnlockFromUrl } from '$lib/unlock';
   import { shareResult } from '$lib/share.js';
+  import AcctPrompt from '$lib/platform/AcctPrompt.svelte';
   import { writeDay, GAME_ID } from '$lib/acct.js';
   import { waitFirstSync } from '$lib/platform/account.js';
   import { resultsEnabled, submitResult as submitPlace, fetchResults, cachedPlace, loadRecord } from '$lib/results.js';
@@ -592,6 +593,7 @@
         </div>
         <p class="archmore"><a class="archlink" href="{base}/stats">Вся статистика →</a> · <a class="archlink" href="{base}/archive">архив и календарь</a></p>
       {/if}
+      <AcctPrompt />
       {#if isToday}
         <p class="nextgame">Новая игра через {untilMidnight} <span class="muted">(если я не забью хер)</span></p>
       {:else}
