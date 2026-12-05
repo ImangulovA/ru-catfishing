@@ -11,12 +11,18 @@
   import {
     resultsEnabled, fetchResults, submitResult, rowName, loadRecord, recordFinished, fmtPoints
   } from '$lib/results.js';
+  import { cachedUser, onUserChange } from '$lib/platform/account.js';
 
-  const FILTERS = [
+  // «Друзья» (friends + me, TODO B5) only for a signed-in player: the API answers 401 otherwise.
+  let signedIn = $state(!!cachedUser());
+  const FILTERS = $derived([
     ['all', 'Все'],
+    ...(signedIn ? [['friends', 'Друзья']] : []),
     ['users', 'Вошедшие'],
     ['anon', 'Анонимы']
-  ];
+  ]);
+  // Public profile page on the hub (imangulov.uk/u/); only rows with a pid have one.
+  const profileUrl = (pid) => `https://imangulov.uk/u/?id=${encodeURIComponent(pid)}`;
 
   let days = $state([]);
   let day = $state(null);
@@ -54,6 +60,10 @@
     const today = todayIndex();
     day = q !== null && days.includes(q) ? q : days.includes(today) ? today : days.at(-1) ?? null;
     load();
+    return onUserChange((u) => {
+      signedIn = !!u;
+      if (!u && filter === 'friends') setFilter('all');
+    });
   });
 
   async function load() {
@@ -189,7 +199,7 @@
   <tr class:me={r.me}>
     <td class="num">{r.place ?? '—'}</td>
     <td class="name">
-      <span class:anon={r.anon}>{rowName(r)}</span>
+      {#if r.pid}<a class="who" href={profileUrl(r.pid)}>{rowName(r)}</a>{:else}<span class:anon={r.anon}>{rowName(r)}</span>{/if}
       {#if r.me}<span class="badge">Вы</span>{/if}
       {#if r.archive}<span class="tag">из архива</span>{/if}
     </td>
@@ -199,6 +209,14 @@
 {/snippet}
 
 <style>
+  .who {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent-2, var(--accent));
+  }
+  .who:hover {
+    border-bottom-color: var(--ink);
+  }
   .wrap { max-width: 680px; margin: 0 auto; padding: 22px 16px 72px; position: relative; }
   .wrap > * { position: relative; z-index: 1; }
 
