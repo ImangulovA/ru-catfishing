@@ -339,7 +339,8 @@ export function todayIndex(now = new Date()) {
 
 // The calendar Date for a given day index.
 export function dateForDay(n) {
-  return new Date(atMidnight(BASE) + n * MS_PER_DAY);
+  // Calendar arithmetic, not n*24h: DST-safe (bug s-dq2).
+  return new Date(BASE.getFullYear(), BASE.getMonth(), BASE.getDate() + n);
 }
 
 // Highest day index that actually has data built (the end of the buffer).
