@@ -4,12 +4,16 @@
 // bundle (categories in plaintext, answers base64), so a determined visitor can
 // read them from source regardless. The gate just keeps casual players from
 // stumbling onto unreleased days, and lets you share early access via a link.
+// The site owner's account (GET /api/me -> user.admin, games-accounts src/admin.js) is
+// always unlocked; a fresh browser may need one reload after sign-in.
 import { UNLOCK_PASSWORD } from './config';
+import { cachedUser } from './platform/account.js';
 
 const KEY = 'rucatfish_unlocked';
 
 export function isUnlocked() {
   if (typeof localStorage === 'undefined') return false; // SSR / prerender
+  if (cachedUser()?.admin) return true;
   return localStorage.getItem(KEY) === '1';
 }
 
