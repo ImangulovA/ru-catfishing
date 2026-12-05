@@ -9,6 +9,7 @@
   import { shareResult } from '$lib/share.js';
   import { writeDay, GAME_ID } from '$lib/acct.js';
   import { waitFirstSync } from '$lib/platform/account.js';
+  import { resultsEnabled, submitResult as submitPlace, fetchResults, cachedPlace, loadRecord } from '$lib/results.js';
 
   const MAX_TRIES = 1; // catfishing = one shot
   const CAT = '🐈';    // угадал
@@ -44,6 +45,7 @@
   let untilMidnight = $state('');
   let stats = $state(null);
   let confettiCanvas = $state(null);  // bound <canvas>, used for the WOOHOO celebration
+  let place = $state(null);         // { place, players } in the day's results table
   let ready = $state(false);       // saved progress read (after the first accounts sync)
 
   // time until the next local midnight (user's own timezone), minute precision
@@ -226,6 +228,7 @@
   async function goEnd() {
     stats = computeStats();
     view = 'end';
+    loadPlace();
     // submit the finished day to the global-stats backend and WAIT for the
     // Worker to confirm the write (idempotent: api.js guards with a per-day
     // localStorage flag, so resuming a done day won't dupe) before reading the
@@ -241,6 +244,18 @@
       if (a2 && a2.ok) agg = a2;
     }, 1200);
     if (points >= WOOHOO) celebrate();
+  }
+
+  // Results table: send the first finish (once; retried on later visits), then
+  // read our place. Silent no-op when accounts/results are off; author previews
+  // of future days stay out of the table.
+  async function loadPlace() {
+    if (!resultsEnabled() || isFuture || dayIdx < 0) return;
+    place = cachedPlace(dayIdx);
+    const sent = await submitPlace(dayIdx, loadRecord(dayIdx));
+    if (sent) place = sent;
+    const d = await fetchResults(dayIdx);
+    if (d?.me) place = { place: d.me.place, players: d.players };
   }
 
   // Bright self-contained confetti burst (no libs, no CDN). Spawns colourful
@@ -444,6 +459,7 @@
     <div class="brand"><span class="fish">🐟</span> Русский Catfishing</div>
     <div class="hgroup">
       {#if day}<span class="day" class:future={isFuture} title={fmtDate(dayIdx)}>День {dayIdx}{#if isFuture} · превью{:else if !isToday} · архив{/if}</span>{/if}
+      <a class="iconbtn" href="{base}/results/{dayIdx === currentDay() ? '' : `?day=${dayIdx}`}" title="Таблица дня">🏆</a>
       <a class="iconbtn" href="{base}/stats" title="Статистика">📊</a>
       <a class="iconbtn" href="{base}/archive" title="Архив">🗓️</a>
       <button class="iconbtn" onclick={() => applyTheme(theme === 'dark' ? 'light' : 'dark')} title="Тема">
@@ -547,6 +563,12 @@
         {#each emojiRows as row}<div>{row}</div>{/each}
       </div>
       <p class="lead">{endLine}</p>
+      {#if place}
+        <p class="place">
+          {#if place.place}Вы — <b>{place.place}-й</b> из {place.players}{:else}Игроков: {place.players}{/if}
+          · <a class="archlink" href="{base}/results/?day={dayIdx}">Таблица дня →</a>
+        </p>
+      {/if}
       <div class="row center">
         <button class="btn primary" onclick={share}>{copied ? 'Скопировано ✓' : 'Поделиться результатом'}</button>
       </div>
@@ -616,6 +638,7 @@
 </div>
 
 <style>
+  .place { text-align: center; margin: -8px 0 16px; font-size: 15px; }
   .share-fallback {
     display: block;
     width: 100%;

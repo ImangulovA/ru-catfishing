@@ -124,6 +124,7 @@
     <a class="brand" href="{base}/"><span class="fish">🐟</span> Русский Catfishing</a>
     <div class="hgroup">
       <a class="todaybtn" href="{base}/">К сегодняшней игре</a>
+      <a class="iconbtn" href="{base}/results/" title="Таблица дня">🏆</a>
       <a class="iconbtn active" href="{base}/stats" title="Статистика">📊</a>
       <a class="iconbtn" href="{base}/archive" title="Архив">🗓️</a>
       <button class="iconbtn" onclick={() => applyTheme(theme === 'dark' ? 'light' : 'dark')} title="Тема">
@@ -364,4 +365,6 @@
     .bw, .eh { grid-template-columns: 1fr; }
     .tavg { display: none; }
   }
+  /* phones: the footer links back to today; keeps the header buttons on one line */
+  @media (max-width: 600px) { .todaybtn { display: none; } }
 </style>

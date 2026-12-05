@@ -108,6 +108,7 @@
     <a class="brand" href="{base}/"><span class="fish">🐟</span> Русский Catfishing</a>
     <div class="hgroup">
       <a class="todaybtn" href="{base}/">К сегодняшней игре</a>
+      <a class="iconbtn" href="{base}/results/" title="Таблица дня">🏆</a>
       <a class="iconbtn" href="{base}/stats" title="Статистика">📊</a>
       <a class="iconbtn active" href="{base}/archive" title="Архив">🗓️</a>
       <button class="iconbtn" onclick={() => applyTheme(theme === 'dark' ? 'light' : 'dark')} title="Тема">
@@ -262,4 +263,6 @@
     .snum { font-size: 14px; }
     .slbl { font-size: 8px; }
   }
+  /* phones: the footer links back to today; keeps the header buttons on one line */
+  @media (max-width: 600px) { .todaybtn { display: none; } }
 </style>
