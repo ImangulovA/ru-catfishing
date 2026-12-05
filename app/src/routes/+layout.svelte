@@ -56,7 +56,7 @@
 
   /* Single link back to the Daily Games hub (the only hub link in the app). */
   nav.hubbar {
-    position: relative; z-index: 1;
+    position: relative; z-index: 10; /* above page cards: the sign-in sheet opens from here */
     max-width: 640px;
     margin: 0 auto;
     padding: 14px 16px 0;
