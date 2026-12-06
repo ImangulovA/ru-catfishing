@@ -17,20 +17,6 @@
     localStorage.setItem('rucatfish_theme', t);
   }
 
-  function b64decode(b64) {
-    try {
-      const bin = atob(b64);
-      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      return new TextDecoder().decode(bytes);
-    } catch (e) {
-      return '?';
-    }
-  }
-  const title = (day, idx) => {
-    const p = DAYS[day]?.puzzles?.[idx];
-    return p ? b64decode(p.reveal) : '?';
-  };
-
   const pct = (x) => (x == null ? '—' : Math.round(x * 100) + '%');
   const fmtPts = (p) => (Number.isInteger(p) ? String(p) : p % 1 === 0.5 ? Math.floor(p) + '½' : p.toFixed(1));
 
@@ -53,34 +39,6 @@
       rows.push({ idx: d.idx, points: d.points, topPct: better / total, dayAvg: sum / (2 * total) });
     }
     return rows.sort((a, b) => a.topPct - b.topPct).slice(0, 10);
-  });
-
-  // Puzzles YOU solved that fewest other players got right.
-  const rareWins = $derived.by(() => {
-    if (!agg || !stats) return [];
-    const rows = [];
-    for (const d of stats.days) {
-      const pz = agg.puzzle?.[d.idx];
-      if (!pz) continue;
-      d.cells.forEach((c, idx) => {
-        if (c !== 'win') return;
-        const r = pz[idx];
-        if (!r) return;
-        const tot = r.win + r.half + r.miss;
-        if (tot < 3) return;
-        rows.push({ day: d.idx, idx, rate: r.win / tot, t: title(d.idx, idx) });
-      });
-    }
-    return rows.sort((a, b) => a.rate - b.rate).slice(0, 8);
-  });
-
-  // Most-opened articles, but ONLY for days the player has finished. The Worker
-  // returns the globally top-opened articles across all days; rendering their
-  // titles for days the player hasn't finished yet would spoil those answers.
-  const topOpens = $derived.by(() => {
-    if (!agg?.topOpens || !stats) return [];
-    const finished = new Set(stats.finishedIdx);
-    return agg.topOpens.filter((o) => finished.has(o.day)).slice(0, 10);
   });
 
   // Global day averages -> easiest / hardest overall.
@@ -233,30 +191,6 @@
           </div>
         {/if}
 
-        {#if rareWins.length}
-          <div class="seclabel">Ты угадал, а другие — почти нет</div>
-          <div class="tbl">
-            {#each rareWins as r}
-              <div class="trow">
-                <span class="tttl">{r.t}</span>
-                <span class="trate">{Math.round(r.rate * 100)}% игроков</span>
-              </div>
-            {/each}
-          </div>
-        {/if}
-
-        {#if topOpens.length}
-          <div class="seclabel">Чаще всего открывали в Википедии</div>
-          <div class="tbl">
-            {#each topOpens as o}
-              <div class="trow">
-                <span class="tttl">{title(o.day, o.idx)}</span>
-                <span class="trate">{o.opens.toLocaleString('ru-RU')}</span>
-              </div>
-            {/each}
-          </div>
-        {/if}
-
         {#if topEasy.length && topHard.length}
           <div class="seclabel">Самые лёгкие и сложные дни</div>
           <div class="eh">
@@ -343,8 +277,6 @@
   .ttop { font-family: var(--mono); font-weight: 800; color: var(--secondary); }
   .tsc { font-family: var(--mono); font-weight: 800; min-width: 28px; text-align: right; }
   .tavg { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 64px; text-align: right; }
-  .tttl { flex: 1; font-weight: 600; }
-  .trate { font-family: var(--mono); font-weight: 800; color: var(--secondary); white-space: nowrap; }
 
   .eh { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .ehcol { display: flex; flex-direction: column; gap: 4px; }
