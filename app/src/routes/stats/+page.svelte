@@ -170,11 +170,10 @@
     {:else if agg}
       <div class="card">
         <div class="round">Среди всех игроков</div>
-        <div class="grid5 two">
+        <div class="grid5 one">
           {#if agg.allTimeAvg != null}
             <div class="stat"><div class="snum">{agg.allTimeAvg.toFixed(1)}</div><div class="slbl">средний за всё время</div></div>
           {/if}
-          <div class="stat"><div class="snum">{agg.totalOpens.toLocaleString('ru-RU')}</div><div class="slbl">открытий Википедии</div></div>
         </div>
 
         {#if relDays.length}
@@ -239,7 +238,7 @@
   .btn.primary { background: var(--accent); color: var(--accent-ink); }
 
   .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 14px; }
-  .grid5.two { grid-template-columns: repeat(2, 1fr); }
+  .grid5.one { grid-template-columns: 1fr; }
   .stat { background: var(--card2); border: 2px solid var(--ink); border-radius: var(--radius-sm); padding: 12px 4px; text-align: center; box-shadow: var(--shadow-sm); }
   .snum { font-family: var(--mono); font-weight: 900; font-size: 20px; line-height: 1.1; }
   .slbl { font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; }
