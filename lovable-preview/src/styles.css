@@ -2658,3 +2658,290 @@ a.pb-btn:focus-visible {
     }
   }
 }
+
+/* «Кто хочет стать криллионером?»: demonstration of the animations. The road is a strip of
+   pictures moved by the camera; the chair and the ladder are drawn with the design tokens. */
+.krl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-4);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--pb-space-5) var(--pb-space-6);
+}
+.krl-stage {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  aspect-ratio: 360 / 280;
+  border-radius: var(--pb-r-lg);
+  background: var(--pb-text);
+  container-type: size;
+}
+@container (min-width: 700px) {
+  .krl-stage {
+    aspect-ratio: 1600 / 700;
+  }
+}
+@container (min-width: 1040px) {
+  .krl-stage {
+    aspect-ratio: 1600 / 560;
+  }
+}
+.krl-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.krl-road {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  will-change: transform;
+  transform: translateX(
+    clamp(100cqw - var(--krl-end) * 100cqh, 50cqw - var(--krl-at) * 100cqh, 0px)
+  );
+  transition: transform var(--krl-ms) cubic-bezier(0.6, 0, 0.2, 1);
+}
+.krl-tile {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 2096 / 560;
+  user-select: none;
+}
+.krl-chair__jet {
+  transform: translateX(0);
+}
+.krl-stage[data-phase="dash"] .krl-chair__jet {
+  animation: krl-jet var(--krl-ms) both;
+}
+@keyframes krl-jet {
+  8% { transform: translateX(-45px) rotate(-4deg); }
+  30% { transform: translateX(210px) rotate(8deg); }
+  80% { transform: translateX(180px) rotate(4deg); }
+  100% { transform: translateX(0); }
+}
+.krl-exhaust {
+  opacity: 0;
+  fill: var(--pb-tint);
+  stroke: var(--pb-accent);
+  stroke-width: 8;
+}
+.krl-stage[data-phase="dash"] .krl-exhaust {
+  opacity: 1;
+  animation: krl-flame 0.12s alternate infinite;
+  transform-origin: 100px 470px;
+}
+@keyframes krl-flame {
+  to { transform: scaleX(1.4); }
+}
+.krl-chair {
+  transform: translate(var(--krl-x), var(--krl-y)) scale(var(--krl-k));
+  transition: transform var(--krl-ms) var(--krl-ease);
+}
+.krl-pad {
+  fill: color-mix(in oklab, var(--pb-text) 68%, var(--pb-paper));
+  stroke: var(--pb-text);
+  stroke-width: 5;
+}
+.krl-metal {
+  fill: color-mix(in oklab, var(--pb-text) 30%, var(--pb-paper));
+  stroke: var(--pb-text);
+  stroke-width: 5;
+}
+.krl-ring,
+.krl-leg {
+  fill: none;
+  stroke: color-mix(in oklab, var(--pb-text) 30%, var(--pb-paper));
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.krl-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.krl-wheel circle {
+  fill: var(--pb-text);
+}
+.krl-wheel line {
+  stroke: var(--pb-paper);
+  stroke-width: 4;
+}
+[data-wheels="roll"] .krl-wheel {
+  animation: krl-spin 0.4s linear infinite;
+}
+[data-wheels="spin"] .krl-wheel {
+  animation: krl-spin 0.12s linear infinite;
+}
+[data-wheels="spin"] {
+  animation: krl-shake 0.12s linear infinite;
+}
+@keyframes krl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes krl-shake {
+  50% {
+    transform: translate(3px, -2px);
+  }
+}
+.krl-smoke circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: var(--pb-paper);
+  opacity: 0;
+}
+[data-wheels="spin"] .krl-smoke circle {
+  animation: krl-smoke 0.6s ease-out infinite;
+}
+[data-wheels="spin"] .krl-smoke circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+[data-wheels="spin"] .krl-smoke circle:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes krl-smoke {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-40px) scale(2.2);
+    opacity: 0;
+  }
+}
+.krl-speed {
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.krl-speed[data-on="true"] {
+  opacity: 1;
+}
+.krl-speed line {
+  stroke: var(--pb-paper);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 60 60;
+  animation: krl-speed 0.3s linear infinite;
+}
+@keyframes krl-speed {
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+.krl-shrimp {
+  opacity: 0;
+}
+.krl-shrimp[data-on="true"] {
+  opacity: 1;
+}
+.krl-flash {
+  fill: var(--pb-paper);
+  opacity: 0;
+  pointer-events: none;
+}
+.krl-flash[data-on="true"] {
+  animation: krl-flash 0.5s ease-out;
+}
+@keyframes krl-flash {
+  from {
+    opacity: 0.85;
+  }
+}
+.krl-ladder {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  grid-template-rows: repeat(15, minmax(0, 1fr));
+  gap: 1px;
+  width: 124px;
+  margin: 0;
+  padding: var(--pb-space-1);
+  list-style: none;
+  background: color-mix(in oklab, var(--pb-text) 86%, transparent);
+  transform: translateX(100%);
+  transition: transform 0.3s var(--pb-ease);
+}
+.krl-ladder[data-open="true"] {
+  transform: none;
+}
+.krl-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 0 var(--pb-space-2);
+  border-radius: var(--pb-r-tile-s);
+  color: var(--pb-paper);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.krl-row[data-mile="true"] {
+  box-shadow: inset 0 0 0 1px var(--pb-tint);
+  color: var(--pb-tint);
+}
+.krl-row[data-state="passed"] {
+  background: var(--pb-ok);
+  color: var(--pb-on-accent);
+}
+.krl-row[data-state="run"],
+.krl-row[data-state="current"] {
+  background: var(--pb-paper);
+  color: var(--pb-text);
+}
+.krl-row[data-state="current"] {
+  box-shadow: 0 0 0 2px var(--pb-accent);
+  font-weight: 800;
+}
+.krl-row__mark {
+  position: absolute;
+  left: 2px;
+  height: 100%;
+  width: auto;
+}
+.krl-card {
+  position: absolute;
+  inset: auto var(--pb-space-3) var(--pb-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-1);
+  padding: var(--pb-space-3) var(--pb-space-4);
+  border-radius: var(--pb-r-md);
+  background: var(--pb-paper);
+  color: var(--pb-text);
+  transform: translateY(140%);
+  transition: transform 0.5s var(--pb-ease);
+}
+.krl-card[data-open="true"] {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .krl-road,
+  .krl-chair,
+  .krl-ladder,
+  .krl-card {
+    transition-duration: 0.01ms;
+  }
+  .krl-chair__jet,
+  .krl-exhaust,
+  .krl-speed line,
+  .krl-flash[data-on="true"],
+  [data-wheels] .krl-wheel,
+  [data-wheels="spin"],
+  [data-wheels="spin"] .krl-smoke circle {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .krl-stage .krl-chair__jet,
+  .krl-stage .krl-exhaust { animation: none; }
+}
